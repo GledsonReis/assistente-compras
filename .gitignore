@@ -1,0 +1,33 @@
+# ========================
+# Raiz do Monorepo
+# ========================
+
+# Node
+node_modules/
+yarn.lock
+package-lock.json
+
+# Expo (raiz)
+.expo/
+
+# macOS / Linux
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Gemini / Antigravity agent brain (local)
+.gemini/
+
+# Env
+.env
+.env*.local
+
+# ========================
+# O subdiretório assistente-compras/
+# tem seu próprio .gitignore
+# ========================

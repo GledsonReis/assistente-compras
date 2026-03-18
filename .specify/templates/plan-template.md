@@ -31,7 +31,16 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+| # | Princípio | Verificação |
+|---|-----------|-------------|
+| I | **SRP** | Cada módulo/função tem uma única responsabilidade? Arquivos > 200 linhas foram revisados? |
+| II | **Nomenclatura Expressiva** | Nomes comunicam intenção? Sem abreviações desnecessárias? Funções são verbos, classes são substantivos? |
+| III | **Simplicidade (KISS + YAGNI)** | A solução mais simples foi escolhida? Novas abstrações têm ≥ 2 casos de uso concretos? |
+| IV | **Camadas Claras** | A feature segue a divisão Entrada → Serviço → Repositório? Dependências fluem de fora para dentro? |
+| V | **Sem Testes Automatizados** | Nenhuma tarefa de teste foi incluída (conforme constituição)? Acceptance scenarios são verificados manualmente? |
+| VI | **Código Revisável** | Haverá code review antes do merge? Comentários explicam "porquê", não "o quê"? |
+
+> **Complexity Tracking**: Se qualquer linha acima for marcada como violação, documente abaixo com justificativa.
 
 ## Project Structure
 

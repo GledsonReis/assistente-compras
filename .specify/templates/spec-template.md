@@ -5,10 +5,12 @@
 **Status**: Draft  
 **Input**: User description: "$ARGUMENTS"
 
-## User Scenarios & Testing *(mandatory)*
+## User Scenarios & Acceptance Manual *(mandatory)*
 
-<!--
-  IMPORTANT: User stories should be PRIORITIZED as user journeys ordered by importance.
+<!-- CONSTITUIÇÃO: Este projeto NÃO possui testes automatizados (Princípio V).
+     Os cenários abaixo são verificados MANUALMENTE pelo implementador antes do merge.
+     Priorize histórias independentes e verificáveis sem ferramentas de teste.
+-->
   Each user story/journey must be INDEPENDENTLY TESTABLE - meaning if you implement just ONE of them,
   you should still have a viable MVP (Minimum Viable Product) that delivers value.
   
