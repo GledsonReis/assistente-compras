@@ -94,9 +94,16 @@ export default function NovoItemScreen() {
 
                 <TextInput label="Pré-requisito (opcional)" value={preRequisito} onChangeText={setPreRequisito} multiline mode="outlined" />
 
-                <Button mode="outlined" onPress={() => setShowDatePicker(true)} style={styles.dateButton}>
-                    {prazoCompra ? `Prazo: ${prazoCompra.toLocaleDateString('pt-BR')}` : 'Definir prazo de compra'}
-                </Button>
+                <View style={styles.dateRow}>
+                    <Button mode="outlined" onPress={() => setShowDatePicker(true)} style={styles.dateButton}>
+                        {prazoCompra ? `Prazo: ${prazoCompra.toLocaleDateString('pt-BR')}` : 'Definir prazo de compra'}
+                    </Button>
+                    {prazoCompra && (
+                        <Button mode="text" onPress={() => setPrazoCompra(null)} textColor={theme.colors.error}>
+                            Remover
+                        </Button>
+                    )}
+                </View>
                 {showDatePicker && (
                     <DateTimePicker
                         value={prazoCompra ?? new Date()}
@@ -104,6 +111,7 @@ export default function NovoItemScreen() {
                         onChange={(_, date) => { setShowDatePicker(false); if (date) setPrazoCompra(date); }}
                     />
                 )}
+
 
                 <Button mode="contained" onPress={handleSalvar} loading={salvando} disabled={salvando} style={styles.saveButton}>
                     Salvar Item
@@ -118,6 +126,7 @@ const styles = StyleSheet.create({
     form: { padding: 16, gap: 12 },
     label: { marginTop: 8 },
     switchRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 8 },
-    dateButton: { borderRadius: 8 },
+    dateRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+    dateButton: { borderRadius: 8, flex: 1 },
     saveButton: { marginTop: 8, borderRadius: 8 },
 });

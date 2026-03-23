@@ -1,5 +1,5 @@
 import React from 'react';
-import { ScrollView, StyleSheet } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { Chip, useTheme } from 'react-native-paper';
 import { FiltroOrdem } from '../types';
 
@@ -21,31 +21,34 @@ export function FiltroChips({ filtroAtivo, onFiltroChange }: FiltroChipsProps) {
     const theme = useTheme();
 
     return (
-        <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={styles.container}
-        >
-            {FILTROS.map((f) => (
-                <Chip
-                    key={f.valor}
-                    selected={!!(filtroAtivo === f.valor)}
-                    onPress={() => onFiltroChange(f.valor)}
-                    icon={f.icon}
-                    style={[
-                        styles.chip,
-                        filtroAtivo === f.valor && { backgroundColor: theme.colors.primaryContainer },
-                    ]}
-                    compact={!!true}
-                >
-                    {f.label}
-                </Chip>
-            ))}
-        </ScrollView>
+        <View style={styles.wrapper}>
+            <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                contentContainerStyle={styles.container}
+            >
+                {FILTROS.map((f) => (
+                    <Chip
+                        key={f.valor}
+                        selected={!!(filtroAtivo === f.valor)}
+                        onPress={() => onFiltroChange(f.valor)}
+                        icon={f.icon}
+                        style={[
+                            styles.chip,
+                            filtroAtivo === f.valor && { backgroundColor: theme.colors.primaryContainer },
+                        ]}
+                        compact={!!true}
+                    >
+                        {f.label}
+                    </Chip>
+                ))}
+            </ScrollView>
+        </View>
     );
 }
 
 const styles = StyleSheet.create({
-    container: { paddingHorizontal: 12, paddingVertical: 8, gap: 8 },
+    wrapper: { height: 52, flexShrink: 0 },
+    container: { paddingHorizontal: 12, paddingVertical: 8, gap: 8, alignItems: 'center' },
     chip: { borderRadius: 20 },
 });

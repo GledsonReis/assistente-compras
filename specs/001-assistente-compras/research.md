@@ -106,11 +106,14 @@
 
 ## Resumo de Dependências
 
-| Lib | Versão mínima | Propósito |
-|-----|---------------|-----------|
-| `expo` | SDK 52+ | Base do projeto |
-| `expo-router` | ^4 | Navegação |
-| `expo-sqlite` | ^14 | Banco de dados local |
-| `react-native-paper` | ^5 | Componentes UI |
-| `date-fns` | ^3 | Manipulação de datas |
-| TypeScript | ^5 | Tipagem estática |
+| Lib | Versão | Propósito |
+|-----|--------|-----------|
+| `expo` | SDK 54 | Base do projeto |
+| `expo-router` | ~6.0 | Navegação (file-based routing) |
+| `expo-sqlite` | ~16.0 | Banco de dados local |
+| `react-native-paper` | ^5.15 | Componentes UI (Material Design 3) |
+| `date-fns` | ^4.1 | Manipulação de datas |
+| `react` | 19.1 | Runtime React |
+| `react-native` | 0.81 | Runtime React Native |
+| TypeScript | ~5.9 | Tipagem estática |
+

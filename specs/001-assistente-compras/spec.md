@@ -112,7 +112,7 @@ Quando o usuário compra um item, a aplicação deve questionar se o usuario des
 - **FR-002**: O sistema DEVE permitir visualizar todos os itens da lista em uma tela principal.
 - **FR-003**: O sistema DEVE permitir editar qualquer campo de um item existente.
 - **FR-004**: O sistema DEVE permitir excluir um item com confirmação antes da exclusão.
-- **FR-005**: O sistema DEVE permitir marcar/desmarcar um item como "comprado" diretamente da lista, sem abrir a tela de edição.
+- **FR-005**: O sistema DEVE permitir marcar/desmarcar um item como "comprado" diretamente da lista, sem abrir a tela de edição. *Nota: desmarcar um item comprado NÃO reverte a subtração de saldo realizada (US4) — o saldo deve ser ajustado manualmente pelo usuário se necessário.*
 - **FR-006**: O campo `tipo_preço` DEVE aceitar os valores: "muito barato", "barato", "normal", "caro", "muito caro".
 - **FR-007**: O campo `prioridade` DEVE ser numérico (0 = maior prioridade; quanto maior o valor, menor a prioridade).
 - **FR-008**: O campo `necessário` DEVE ser um booleano (Sim / Não).
@@ -124,7 +124,7 @@ Quando o usuário compra um item, a aplicação deve questionar se o usuario des
 **Filtros e Ordenação**
 
 - **FR-013**: A lista DEVE ser filtrável/ordenável por: dificuldade (mais fácil → mais difícil), valor (mais barato → mais caro), prazo (mais próximo do vencimento), prioridade (menor número → maior número) e necessários (necessários primeiro).
-- **FR-014**: O usuário DEVE poder combinar filtros.
+- **FR-014**: ~~O usuário DEVE poder combinar filtros.~~ *Simplificação v1: filtros são exclusivos (um de cada vez, via chips). Combinação de filtros é uma evolução futura.*
 - **FR-015**: O estado do filtro selecionado DEVE ser visível na interface.
 
 **Perfil Financeiro**
@@ -178,3 +178,12 @@ Quando o usuário compra um item, a aplicação deve questionar se o usuario des
 - A data de "prazo para compra" é opcional; itens sem prazo têm menor urgência nas sugestões.
 - Dados são persistidos localmente (não há sincronização em nuvem nesta versão).
 - A sugestão usa o saldo × quantidade — o valor total de um item é `valor × quantidade`.
+
+---
+
+## Known Issues
+
+| # | Severidade | Descrição | Componente |
+|---|---|---|---|
+| 1 | 🟡 UI | **FiltroChips cresce verticalmente** — quando há poucos ou nenhum item na lista, os chips de filtro expandem na vertical em vez de permanecer em uma única linha horizontal com scroll | `FiltroChips.tsx` / `(tabs)/index.tsx` |
+| 2 | 🟡 UX | **Prazo de compra não pode ser removido** — após definir um prazo, o usuário só consegue alterá-lo para outra data, mas não removê-lo (voltar ao estado "sem prazo") | `novo.tsx` / `[id].tsx` |
